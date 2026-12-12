@@ -64,3 +64,9 @@
   background: white;
   text-align: center;
 }
+
+.community-player-body > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

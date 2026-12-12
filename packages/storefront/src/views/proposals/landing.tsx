@@ -2,8 +2,8 @@
 
 import { useRef, useState, type ComponentType } from 'react';
 import { useProposalMotion } from './use-proposal-motion';
-import { type SectionKind, type DesignId } from '@conce/storefront/shared/designs/registry';
-import { StoreOverlays } from '@conce/storefront/widgets/editorial/store-overlays';
+import { type SectionKind, type DesignId } from '@shop/storefront/shared/designs/registry';
+import { StoreOverlays } from '@shop/storefront/widgets/editorial/store-overlays';
 import { ProposalHeader } from './header';
 import { EditorialSection, ProposalFooter } from './editorial-sections';
 

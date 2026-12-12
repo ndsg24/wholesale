@@ -1,6 +1,6 @@
 'use client';
 
-import { ProposalLanding } from '@conce/storefront/views/proposals/landing';
+import { ProposalLanding } from '@shop/storefront/views/proposals/landing';
 import { Hero } from '../../widgets/editorial/hero';
 
 export function Landing() {

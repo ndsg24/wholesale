@@ -1,4 +1,4 @@
-import type { MessageKey } from '@conce/storefront/shared/i18n/resources';
+import type { MessageKey } from '@shop/storefront/shared/i18n/resources';
 
 export type FormKind = 'quick' | 'wholesale' | 'supplier';
 
@@ -98,7 +98,7 @@ export function sampleInquiry(translate: (key: MessageKey) => string): InquiryVa
     name: 'Alex Soto',
     phone: '+56 9 0000 0000',
     company: translate('sampleStore'),
-    city: 'Concepción',
+    city: translate('sampleCity'),
     category: 'clothing',
     detail: translate('sampleDetail'),
     product: translate('hoodies'),

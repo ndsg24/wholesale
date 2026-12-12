@@ -1,9 +1,9 @@
-import type { Product } from '@conce/commerce';
+import type { Product } from '@shop/commerce';
 import { useTranslation } from 'react-i18next';
 
-import { useDesign } from '@conce/storefront/shared/designs/scope';
+import { useDesign } from '@shop/storefront/shared/designs/scope';
 import { designColor } from './design-merchandising';
-import { useCurrency } from '@conce/storefront/shared/i18n/use-currency';
+import { useCurrency } from '@shop/storefront/shared/i18n/use-currency';
 import { productLabels } from './index';
 
 export function useProductText(product: Product) {

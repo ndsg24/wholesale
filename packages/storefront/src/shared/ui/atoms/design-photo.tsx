@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- Pages serves these pre-encoded responsive image candidates directly. */
-import type { DesignId } from '@conce/storefront/shared/designs/registry';
+import type { DesignId } from '@shop/storefront/shared/designs/registry';
 
 const originals = {
   warehouse: [480, 800, 1024],
@@ -8,11 +8,8 @@ const originals = {
   orbit: [480, 800, 1024],
   street: [480, 800, 1024],
   outfit: [480, 800, 1200],
-  parcel: [480, 800, 1024],
-  store: [480, 800, 1200],
 } as const;
 const library = {
-  founder: [480, 1254],
   jeans: [480, 960, 1280, 1920, 2560],
   hoodie: [480, 960, 1440, 1920],
   shoes: [480, 960, 1200, 1920, 2560],
@@ -25,14 +22,14 @@ const library = {
 
 export type PhotoName = keyof typeof originals | keyof typeof library;
 
-export const coverPhotos: Record<DesignId, keyof typeof originals> = {
+export const coverPhotos: Record<DesignId, PhotoName> = {
   brutalist: 'warehouse',
   ecommerce: 'selection',
   minimalist: 'portrait',
   modern: 'orbit',
   lookbook: 'street',
-  wholesale: 'parcel',
-  'in-store': 'store',
+  wholesale: 'outfit',
+  'in-store': 'rail',
 };
 
 export function Photo({
@@ -50,8 +47,7 @@ export function Photo({
 }) {
   const source = name in originals ? '/design/directions/' : '/design/panoramic/';
   const widths: readonly number[] = { ...originals, ...library }[name];
-  const url = (width: number) =>
-    source + (name === 'founder' ? 'portrait' : name) + '-' + width + '.webp';
+  const url = (width: number) => source + name + '-' + width + '.webp';
 
   return (
     <img
@@ -61,7 +57,7 @@ export function Photo({
       sizes={sizes}
       alt={alt}
       width={widths[widths.length - 1]}
-      height={name === 'store' ? 630 : name === 'outfit' ? 800 : widths[widths.length - 1]}
+      height={name === 'outfit' ? 800 : widths[widths.length - 1]}
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : undefined}
       decoding="async"

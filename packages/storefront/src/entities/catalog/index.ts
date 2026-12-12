@@ -1,7 +1,7 @@
-import type { CatalogRepository, Product } from '@conce/commerce';
+import type { CatalogRepository, Product } from '@shop/commerce';
 
 import catalogValues from './catalog-values.json';
-import type { MessageKey } from '@conce/storefront/shared/i18n/resources';
+import type { MessageKey } from '@shop/storefront/shared/i18n/resources';
 
 const inventory = [
   {

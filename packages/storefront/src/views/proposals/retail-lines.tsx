@@ -3,12 +3,12 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CartError } from '@conce/commerce';
-import { products } from '@conce/storefront/entities/catalog';
-import { useSelection } from '@conce/storefront/features/checkout';
-import { useStoreLinks } from '@conce/storefront/shared/designs/scope';
-import type { DesignId } from '@conce/storefront/shared/designs/registry';
-import { Photo, type PhotoName } from '@conce/storefront/shared/ui/atoms/design-photo';
+import { CartError } from '@shop/commerce';
+import { products } from '@shop/storefront/entities/catalog';
+import { useSelection } from '@shop/storefront/features/checkout';
+import { useStoreLinks } from '@shop/storefront/shared/designs/scope';
+import type { DesignId } from '@shop/storefront/shared/designs/registry';
+import { Photo, type PhotoName } from '@shop/storefront/shared/ui/atoms/design-photo';
 
 type Props = { design: DesignId; onOpen: (intent: string) => void };
 const pictures: PhotoName[] = ['catalog-shirt', 'jeans', 'hoodie', 'selection'];

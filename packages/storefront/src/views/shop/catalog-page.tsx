@@ -1,6 +1,6 @@
-import { searchCatalog } from '@conce/commerce';
+import { searchCatalog } from '@shop/commerce';
 
-import { sampleCatalog, type categoryValues } from '@conce/storefront/entities/catalog';
+import { sampleCatalog, type categoryValues } from '@shop/storefront/entities/catalog';
 import { Catalog } from './catalog';
 
 export async function CatalogPage({ category }: { category: '' | keyof typeof categoryValues }) {

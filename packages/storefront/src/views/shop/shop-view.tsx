@@ -1,9 +1,9 @@
 import { notFound } from 'next/navigation';
-import { CatalogPage } from '@conce/storefront/views/shop/catalog-page';
-import { Checkout } from '@conce/storefront/views/shop/checkout';
-import links from '@conce/storefront/shared/locales/public-links.json';
+import { CatalogPage } from '@shop/storefront/views/shop/catalog-page';
+import { Checkout } from '@shop/storefront/views/shop/checkout';
+import links from '@shop/storefront/shared/locales/public-links.json';
 
-import '@conce/storefront/runtime/shop.css';
+import '@shop/storefront/runtime/shop.css';
 
 export const shopViewParams = () =>
   Object.values(links.routes).map((route) => ({ view: route.slice(1) }));

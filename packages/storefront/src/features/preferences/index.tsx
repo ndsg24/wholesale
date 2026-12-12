@@ -9,15 +9,15 @@ import {
   type ReactNode,
 } from 'react';
 
-import { TranslationProvider } from '@conce/storefront/shared/i18n/provider';
+import { TranslationProvider } from '@shop/storefront/shared/i18n/provider';
 import {
   isLanguage,
   languageCookie,
   preferenceKey,
   type Language,
-} from '@conce/storefront/shared/i18n/resources';
+} from '@shop/storefront/shared/i18n/resources';
 
-import { pagesBase, switchStaticLanguage } from '@conce/storefront/shared/i18n/static-language';
+import { pagesBase, switchStaticLanguage } from '@shop/storefront/shared/i18n/static-language';
 
 const PreferenceContext = createContext<{
   dark: boolean;
@@ -29,11 +29,11 @@ const PreferenceContext = createContext<{
 let unsavedPreference: string | undefined;
 
 const subscribe = (fn: () => void) => {
-  window.addEventListener('conce-preferences', fn);
+  window.addEventListener('wholesale-preferences', fn);
   window.addEventListener('storage', fn);
 
   return () => {
-    window.removeEventListener('conce-preferences', fn);
+    window.removeEventListener('wholesale-preferences', fn);
     window.removeEventListener('storage', fn);
   };
 };
@@ -83,7 +83,7 @@ export function Preferences({
         languageCookie + '=' + nextLanguage + '; Path=/; Max-Age=31536000; SameSite=Lax';
     }
 
-    window.dispatchEvent(new Event('conce-preferences'));
+    window.dispatchEvent(new Event('wholesale-preferences'));
   };
 
   return (

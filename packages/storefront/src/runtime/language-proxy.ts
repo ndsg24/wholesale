@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
-import { isLanguage, languageCookie } from '@conce/storefront/shared/i18n/resources';
+import { isLanguage, languageCookie } from '@shop/storefront/shared/i18n/resources';
 
 // A shared language URL takes precedence over the visitor's saved preference.
 export function languageProxy(request: NextRequest) {

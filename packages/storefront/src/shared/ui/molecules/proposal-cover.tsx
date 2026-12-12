@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
-import { useDesign, useStoreLinks } from '@conce/storefront/shared/designs/scope';
-import { coverPhotos, Photo, type PhotoName } from '@conce/storefront/shared/ui/atoms/design-photo';
-import type { DesignId } from '@conce/storefront/shared/designs/registry';
+import { useDesign, useStoreLinks } from '@shop/storefront/shared/designs/scope';
+import { coverPhotos, Photo, type PhotoName } from '@shop/storefront/shared/ui/atoms/design-photo';
+import type { DesignId } from '@shop/storefront/shared/designs/registry';
 
 export type OpenAction = (intent: string) => void;
 

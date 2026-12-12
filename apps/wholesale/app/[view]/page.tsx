@@ -1,5 +1,5 @@
-import { ShopView, shopViewParams } from '@conce/storefront/views/shop/shop-view';
-import { designMetadata } from '@conce/storefront/shared/designs/metadata';
+import { ShopView, shopViewParams } from '@shop/storefront/views/shop/shop-view';
+import { designMetadata } from '@shop/storefront/shared/designs/metadata';
 
 export const dynamicParams = false;
 

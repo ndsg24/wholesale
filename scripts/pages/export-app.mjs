@@ -52,7 +52,7 @@ async function prepare(app, project) {
 
   const config = JSON.parse(await readFile(path.join(root, 'tsconfig.storefront.json'), 'utf8'));
   config.compilerOptions.paths = {
-    '@conce/storefront/*': ['storefront/*'],
+    '@shop/storefront/*': ['storefront/*'],
   };
   await write(project, 'tsconfig.json', JSON.stringify(config));
   await cp(new URL('./next.config.mjs', import.meta.url), path.join(project, 'next.config.mjs'));

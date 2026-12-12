@@ -4,16 +4,16 @@ import { useTranslation } from 'react-i18next';
 import { gsap } from 'gsap';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { filterProducts, type Product } from '@conce/commerce';
+import { filterProducts, type Product } from '@shop/commerce';
 
 import { ProductCard } from './ui/organisms/product-card';
-import { Button } from '@conce/storefront/shared/ui/atoms/button';
-import { useStoreLinks, useDesign } from '@conce/storefront/shared/designs/scope';
-import { categoryValues, productLabels } from '@conce/storefront/entities/catalog';
-import { pagesBase } from '@conce/storefront/shared/i18n/static-language';
-import { arrangeShelf, designColor } from '@conce/storefront/entities/catalog/design-merchandising';
-import { Photo } from '@conce/storefront/shared/ui/atoms/design-photo';
-import { FilterSelect } from '@conce/storefront/shared/ui/filter-select';
+import { Button } from '@shop/storefront/shared/ui/atoms/button';
+import { useStoreLinks, useDesign } from '@shop/storefront/shared/designs/scope';
+import { categoryValues, productLabels } from '@shop/storefront/entities/catalog';
+import { pagesBase } from '@shop/storefront/shared/i18n/static-language';
+import { arrangeShelf, designColor } from '@shop/storefront/entities/catalog/design-merchandising';
+import { Photo } from '@shop/storefront/shared/ui/atoms/design-photo';
+import { FilterSelect } from '@shop/storefront/shared/ui/filter-select';
 import { StoreBar } from './ui/organisms/store-bar';
 
 function subscribeToSearch(callback: () => void) {

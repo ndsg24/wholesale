@@ -1,9 +1,9 @@
 @import './theme.css';
-@import '@conce/storefront/views/proposals/directions.css';
-@import '@conce/storefront/views/proposals/cover/base.css';
+@import '@shop/storefront/views/proposals/directions.css';
+@import '@shop/storefront/views/proposals/cover/base.css';
 @import './cover/base.css';
-@import '@conce/storefront/views/proposals/cover/wide.css' (min-width: 1600px) and
+@import '@shop/storefront/views/proposals/cover/wide.css' (min-width: 1600px) and
   (min-aspect-ratio: 2/1);
 @import './cover/wide.css' (min-width: 1600px) and (min-aspect-ratio: 2/1);
-@import '@conce/storefront/views/proposals/cover/mobile.css' (max-width: 700px);
+@import '@shop/storefront/views/proposals/cover/mobile.css' (max-width: 700px);
 @import './cover/mobile.css' (max-width: 700px);

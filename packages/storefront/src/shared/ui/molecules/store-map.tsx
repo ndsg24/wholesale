@@ -1,19 +1,10 @@
 import { useTranslation } from 'react-i18next';
 
-export const directionsUrl =
-  'https://www.google.com/maps/dir/?api=1&destination=Lincoy%C3%A1n+877%2C+Concepci%C3%B3n%2C+Chile';
-
 export function StoreMap() {
   const { t } = useTranslation('artwork');
 
   return (
-    <a
-      className="visit-map"
-      href={directionsUrl}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={t('directions')}
-    >
+    <div className="visit-map" role="img" aria-label={t('openMap')}>
       <svg viewBox="0 0 560 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <rect width="560" height="320" fill="#39393d" />
         <g transform="rotate(-23 280 160)">
@@ -33,21 +24,12 @@ export function StoreMap() {
             )),
           )}
           <path d="M245 -170V520" stroke="var(--outlet-red)" strokeWidth="21" />
-          <g fill="#eee" fontSize="12" fontFamily="sans-serif">
-            <text x="320" y="94">
-              Las Heras
-            </text>
-            <text x="122" y="190">
-              Av. Los Carrera
-            </text>
-            <text transform="translate(249 150) rotate(-90)">Lincoyán</text>
-          </g>
         </g>
         <circle cx="253" cy="161" r="17" fill="white" fillOpacity=".25" />
         <circle cx="253" cy="161" r="8" fill="var(--outlet-red)" stroke="white" strokeWidth="3" />
       </svg>
-      <span>Conce.Outlet</span>
+      <span>{t('pickupLocation')}</span>
       <small>{t('openMap')}</small>
-    </a>
+    </div>
   );
 }

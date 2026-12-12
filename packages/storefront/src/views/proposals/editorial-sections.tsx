@@ -1,28 +1,15 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
-import { type DesignId, type SectionKind } from '@conce/storefront/shared/designs/registry';
-import { useStoreLinks } from '@conce/storefront/shared/designs/scope';
-import { reelIds } from '@conce/storefront/widgets/editorial/reel-ids';
+import { type DesignId, type SectionKind } from '@shop/storefront/shared/designs/registry';
+import { useStoreLinks } from '@shop/storefront/shared/designs/scope';
+import { editorialMedia } from '@shop/storefront/widgets/editorial/editorial-media';
 import { BrandDisplay } from './brand-display';
 import { RetailLines } from './retail-lines';
-import { Photo } from '@conce/storefront/shared/ui/atoms/design-photo';
-import { StoreMap, directionsUrl } from '@conce/storefront/shared/ui/molecules/store-map';
+import { Photo } from '@shop/storefront/shared/ui/atoms/design-photo';
+import { StoreMap } from '@shop/storefront/shared/ui/molecules/store-map';
 
-const reels = [
-  '/design/reel-dwrr-pwk-awvo-9a4d523151b73efb-480.webp',
-  '/design/panoramic/print-shoes-480.webp',
-  '/design/reel-dxwy-pc-ixn3g-d8d67fa6da9cacda-480.webp',
-  '/design/panoramic/rail-480.webp',
-  '/design/reel-dy-gpbcdt-b60a8adbd9bf77aa-480.webp',
-];
-const social = [
-  ['Instagram', 'https://instagram.com/conce.outlet'],
-  ['TikTok', 'https://tiktok.com/@conceoutlet'],
-  ['Facebook', 'https://facebook.com/conceoutlet'],
-] as const;
 type Props = { design: DesignId; onOpen: (intent: string) => void };
 
 function Community({ onOpen }: Pick<Props, 'onOpen'>) {
@@ -32,26 +19,18 @@ function Community({ onOpen }: Pick<Props, 'onOpen'>) {
   return (
     <div className="community-spread">
       <div>
-        <small className="eyebrow">@conce.outlet</small>
-        <h2>+300.000</h2>
+        <h2>{t('joinCommunity')}</h2>
         <p>{t('communityCount')}</p>
-        <div className="social-links">
-          {social.map(([name, url]) => (
-            <a key={name} href={url} target="_blank" rel="noreferrer">
-              {name} ↗
-            </a>
-          ))}
-        </div>
       </div>
       <div className="reel-wall">
-        {reelIds.map((id, i) => (
+        {editorialMedia.map(({ id, photo, instagramId }, i) => (
           <button
             key={id}
-            aria-label={reel('play') + ' ' + (i + 1)}
+            aria-label={reel(instagramId ? 'play' : 'photo') + ' ' + (i + 1)}
             onClick={() => onOpen('reel:' + id)}
           >
-            <Image unoptimized width={480} height={640} src={reels[i]} loading="lazy" alt="" />
-            <span aria-hidden="true">▶</span>
+            <Photo name={photo} sizes="(max-width: 700px) 40vw, 20vw" />
+            <span aria-hidden="true">{instagramId ? '▶' : '↗'}</span>
           </button>
         ))}
       </div>
@@ -93,16 +72,16 @@ export function EditorialSection({ section, design, onOpen }: Props & { section:
       case 'story':
         return (
           <div className="story-spread">
-            <Photo name="founder" sizes="(max-width:700px) 95vw, 42vw" alt={art('founder')} />
+            <Photo name="rail" sizes="(max-width:700px) 95vw, 42vw" alt="" />
             <div>
               <small className="eyebrow">{art('storyEyebrow')}</small>
               <h2>{t(`${design}.story`)}</h2>
               <b>{art('founder')}</b>
               <p>{art('founderHistory')}</p>
               <p>{art('storeHistory')}</p>
-              <a className="editorial-link" href={directionsUrl}>
+              <Link className="editorial-link" href={links.catalog}>
                 {art('visitStore')} ↗
-              </a>
+              </Link>
             </div>
           </div>
         );
@@ -111,16 +90,16 @@ export function EditorialSection({ section, design, onOpen }: Props & { section:
           <div className="location-spread">
             <div>
               <small className="eyebrow">{art('pickupLocation')}</small>
-              <h2>Lincoyán 877</h2>
+              <h2>{common('visitStoreSection')}</h2>
               <p>
                 {art('openingHours')}
                 <br />
                 {art('holidays')}
               </p>
               <div className="cover-actions">
-                <a className="proposal-button" href={directionsUrl}>
+                <button className="proposal-button" onClick={() => onOpen('quick')}>
                   {art('directions')}
-                </a>
+                </button>
                 <button className="editorial-link" onClick={() => onOpen('whatsapp')}>
                   WhatsApp ↗
                 </button>
@@ -226,19 +205,14 @@ export function ProposalFooter({ onOpen }: Pick<Props, 'onOpen'>) {
   return (
     <footer className="proposal-footer">
       <div>
-        <strong className="proposal-wordmark">CONCE.OUTLET</strong>
+        <strong>{t('footerBrand')}</strong>
         <button onClick={() => onOpen('quick')}>{t('footerInquiry')} ↗</button>
       </div>
       <div>
-        <a href={directionsUrl}>{t('footerAddress')} ↗</a>
+        <span>{t('footerAddress')}</span>
         <p>{t('footerHours')}</p>
       </div>
       <div>
-        {social.map(([name, url]) => (
-          <a key={name} href={url}>
-            {name} ↗
-          </a>
-        ))}
         <button onClick={() => onOpen('privacy')}>{t('footerPrivacy')}</button>
       </div>
     </footer>

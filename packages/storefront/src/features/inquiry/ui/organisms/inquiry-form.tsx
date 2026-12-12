@@ -1,7 +1,7 @@
 import { useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import { Button } from '@conce/storefront/shared/ui/atoms/button';
+import { Button } from '@shop/storefront/shared/ui/atoms/button';
 import { InquiryField } from '../../inquiry-field';
 import { fields, flow, sampleInquiry, type FormKind, type InquiryValues } from '../../forms';
 

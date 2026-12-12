@@ -4,7 +4,7 @@ import legacy from '../../packages/storefront/legacy-assets.json' with { type: '
 export function storefrontConfig() {
   return {
     turbopack: { root },
-    transpilePackages: ['@conce/storefront', '@conce/commerce'],
+    transpilePackages: ['@shop/storefront', '@shop/commerce'],
     devIndicators: false,
     htmlLimitedBots: /.*/,
     async rewrites() {

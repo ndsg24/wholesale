@@ -22,8 +22,8 @@ for (const owner of owners) {
       )) {
         const other = apps.some(
           (name) =>
-            specifier === '@conce/' + name ||
-            specifier.startsWith('@conce/' + name + '/') ||
+            specifier === '@shop/' + name ||
+            specifier.startsWith('@shop/' + name + '/') ||
             (specifier.startsWith('.') &&
               path
                 .resolve(path.dirname(filename), specifier)

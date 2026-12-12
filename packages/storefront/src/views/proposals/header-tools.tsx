@@ -6,14 +6,14 @@ import {
   languageRoot,
   pagesBase,
   storefrontZone,
-} from '@conce/storefront/shared/i18n/static-language';
+} from '@shop/storefront/shared/i18n/static-language';
 import { useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSelection } from '@conce/storefront/features/checkout';
-import { usePreferences } from '@conce/storefront/features/preferences';
-import { useStoreLinks } from '@conce/storefront/shared/designs/scope';
-import { languages } from '@conce/storefront/shared/i18n/resources';
-import names from '@conce/storefront/shared/locales/language-names.json';
+import { useSelection } from '@shop/storefront/features/checkout';
+import { usePreferences } from '@shop/storefront/features/preferences';
+import { useStoreLinks } from '@shop/storefront/shared/designs/scope';
+import { languages } from '@shop/storefront/shared/i18n/resources';
+import names from '@shop/storefront/shared/locales/language-names.json';
 
 export function HeaderTools() {
   const links = useStoreLinks();

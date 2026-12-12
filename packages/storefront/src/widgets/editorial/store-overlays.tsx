@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { LazyInquiry } from '@conce/storefront/features/inquiry/lazy-inquiry';
+import { LazyInquiry } from '@shop/storefront/features/inquiry/lazy-inquiry';
 
 const CollectionSelection = dynamic(
   () => import('./collection-selection').then((m) => m.CollectionSelection),

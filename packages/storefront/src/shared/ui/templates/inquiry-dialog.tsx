@@ -43,7 +43,7 @@ export function InquiryDialog({
         </aside>
         <div className="inquiry-content">
           <div className="inquiry-bar">
-            CO　/　{eyebrow}
+            {eyebrow}
             <Button variant="utility" onClick={onClose} aria-label={t('closeWindow')}>
               {closeLabel}
             </Button>

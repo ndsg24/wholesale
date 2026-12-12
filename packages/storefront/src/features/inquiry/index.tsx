@@ -5,24 +5,16 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 
-import { useDesign } from '@conce/storefront/shared/designs/scope';
-import { coverPhotos, Photo } from '@conce/storefront/shared/ui/atoms/design-photo';
-import { InquiryDialog } from '@conce/storefront/shared/ui/templates/inquiry-dialog';
-import { Button } from '@conce/storefront/shared/ui/atoms/button';
+import { useDesign } from '@shop/storefront/shared/designs/scope';
+import { coverPhotos, Photo } from '@shop/storefront/shared/ui/atoms/design-photo';
+import { InquiryDialog } from '@shop/storefront/shared/ui/templates/inquiry-dialog';
+import { Button } from '@shop/storefront/shared/ui/atoms/button';
 import { InquiryForm } from './ui/organisms/inquiry-form';
 import { InquiryReview } from './ui/organisms/inquiry-review';
 import { InquiryHelp } from './ui/organisms/inquiry-help';
-import {
-  fields,
-  flow,
-  emptyInquiry,
-  displayValue,
-  type FormKind,
-  type InquiryValues,
-} from './forms';
+import { flow, emptyInquiry, type FormKind, type InquiryValues } from './forms';
 import { inquirySchemas } from './validation';
 
-const phone = '56999295569';
 type Screen = 'whatsapp' | 'form' | 'review' | 'success' | 'failure' | 'help' | 'more' | 'privacy';
 
 export function Inquiry({ intent, onClose }: { intent: string; onClose: () => void }) {
@@ -42,7 +34,6 @@ export function Inquiry({ intent, onClose }: { intent: string; onClose: () => vo
     defaultValues: emptyInquiry,
   });
   const formDefinition = flow[kind];
-  const formFields = fields[kind];
   const values = form.getValues();
   const screenTitles: Record<Screen, string> = {
     whatsapp: t('yourMessage'),
@@ -60,16 +51,6 @@ export function Inquiry({ intent, onClose }: { intent: string; onClose: () => vo
     setKind(nextKind);
     setScreen('form');
   };
-
-  const whatsAppMessage = [
-    t(formDefinition.title),
-    inquirySubject,
-    ...formFields
-      .filter((field) => values[field.key])
-      .map((field) => t(field.label) + ' · ' + displayValue(field, values[field.key], t)),
-  ]
-    .filter(Boolean)
-    .join('\n');
 
   function renderScreen() {
     switch (screen) {
@@ -125,14 +106,9 @@ export function Inquiry({ intent, onClose }: { intent: string; onClose: () => vo
         return (
           <>
             <p>{t('simulationNextSteps')}</p>
-            <a
-              className="primary"
-              href={'https://wa.me/' + phone + '?text=' + encodeURIComponent(whatsAppMessage)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {t('openWhatsApp')}
-            </a>
+            <Button variant="primary" onClick={onClose}>
+              {t('closeWithCross')}
+            </Button>
           </>
         );
 
@@ -205,7 +181,7 @@ export function Inquiry({ intent, onClose }: { intent: string; onClose: () => vo
                 <img alt="" src={formDefinition.image} decoding="async" />
               </picture>
             )}
-            <strong>CONCE.OUTLET</strong>
+            <strong>{t('storeLabel')}</strong>
             <p>{kind === 'supplier' ? t('supplierVisibilityHint') : t('minimumAndDelivery')}</p>
             <small>{t('cityCountry')}</small>
           </>

@@ -1,15 +1,15 @@
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
-import { CartError, type CartErrorCode, type Product } from '@conce/commerce';
+import { CartError, type CartErrorCode, type Product } from '@shop/commerce';
 
-import { useDesign } from '@conce/storefront/shared/designs/scope';
-import { Photo } from '@conce/storefront/shared/ui/atoms/design-photo';
-import { productPhoto } from '@conce/storefront/entities/catalog/design-merchandising';
-import { Button } from '@conce/storefront/shared/ui/atoms/button';
-import { catalogPhotoSrcSet } from '@conce/storefront/entities/catalog';
-import { useProductText } from '@conce/storefront/entities/catalog/use-product-text';
-import { useSelection } from '@conce/storefront/features/checkout';
-import { Quantity } from '@conce/storefront/shared/ui/molecules/quantity-stepper';
+import { useDesign } from '@shop/storefront/shared/designs/scope';
+import { Photo } from '@shop/storefront/shared/ui/atoms/design-photo';
+import { productPhoto } from '@shop/storefront/entities/catalog/design-merchandising';
+import { Button } from '@shop/storefront/shared/ui/atoms/button';
+import { catalogPhotoSrcSet } from '@shop/storefront/entities/catalog';
+import { useProductText } from '@shop/storefront/entities/catalog/use-product-text';
+import { useSelection } from '@shop/storefront/features/checkout';
+import { Quantity } from '@shop/storefront/shared/ui/molecules/quantity-stepper';
 
 export function ProductCard({
   product,

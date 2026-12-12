@@ -1,7 +1,7 @@
 import { useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import { FormField } from '@conce/storefront/shared/ui/molecules/form-field';
+import { FormField } from '@shop/storefront/shared/ui/molecules/form-field';
 import { type Field, type InquiryValues } from './forms';
 
 const autocomplete: Partial<Record<Field['key'], string>> = {

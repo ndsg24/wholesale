@@ -1,4 +1,4 @@
-import { dictionaryResponse, dictionaryParams } from '@conce/storefront/runtime/dictionary-route';
+import { dictionaryResponse, dictionaryParams } from '@shop/storefront/runtime/dictionary-route';
 
 export const dynamic = 'force-static';
 

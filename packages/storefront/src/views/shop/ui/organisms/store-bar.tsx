@@ -3,8 +3,8 @@
 import { useTranslation } from 'react-i18next';
 import Link from 'next/link';
 
-import { useStoreLinks } from '@conce/storefront/shared/designs/scope';
-import { useSelection } from '@conce/storefront/features/checkout';
+import { useStoreLinks } from '@shop/storefront/shared/designs/scope';
+import { useSelection } from '@shop/storefront/features/checkout';
 
 export function StoreBar({ step = 0 }: { step?: number }) {
   const storeLinks = useStoreLinks();
@@ -22,7 +22,7 @@ export function StoreBar({ step = 0 }: { step?: number }) {
         {translate('backWithArrow')}
       </Link>
       <Link className="wordmark" href={storeLinks.home} aria-label={translate('homeLink')}>
-        CONCE <b>.</b> OUTLET
+        {translate('storeLabel')}
       </Link>
       {step ? (
         <span className="step-count">0{step} / 03</span>

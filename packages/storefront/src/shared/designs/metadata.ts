@@ -21,7 +21,7 @@ export async function designMetadata(id?: string, view?: string): Promise<Metada
   }
 
   return {
-    title: title + ' · Conce Outlet',
+    title: title + ' · ' + common.storeLabel,
     description: common.pageDescription,
     robots: { index: false, follow: true },
   };

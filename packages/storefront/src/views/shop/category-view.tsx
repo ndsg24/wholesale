@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
-import { CatalogPage } from '@conce/storefront/views/shop/catalog-page';
-import links from '@conce/storefront/shared/locales/public-links.json';
+import { CatalogPage } from '@shop/storefront/views/shop/catalog-page';
+import links from '@shop/storefront/shared/locales/public-links.json';
 
-import '@conce/storefront/runtime/shop.css';
+import '@shop/storefront/runtime/shop.css';
 
 export const categoryViewParams = () =>
   ['clothing', 'footwear'].map((category) => ({ view: links.routes.catalog.slice(1), category }));

@@ -2,7 +2,7 @@
 
 import { useEffect, type RefObject } from 'react';
 import { gsap } from 'gsap';
-import type { DesignId } from '@conce/storefront/shared/designs/registry';
+import type { DesignId } from '@shop/storefront/shared/designs/registry';
 
 const entrances: Record<DesignId, { selector: string; from: gsap.TweenVars }> = {
   brutalist: { selector: '.lot-stamp', from: { scale: 1.12, rotation: -13 } },

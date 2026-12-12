@@ -2,7 +2,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-import { Preferences } from '@conce/storefront/features/preferences';
+import { Preferences } from '@shop/storefront/features/preferences';
 import {
   dictionaryPath,
   documentLanguages,
@@ -11,13 +11,13 @@ import {
   preferenceKey,
   loadDictionary,
   type Language,
-} from '@conce/storefront/shared/i18n/resources';
-import { requestLanguage } from '@conce/storefront/shared/i18n/request-language';
-import { pagesBase } from '@conce/storefront/shared/i18n/static-language';
-import { StaticLanguageLinks } from '@conce/storefront/shared/i18n/static-language-links';
+} from '@shop/storefront/shared/i18n/resources';
+import { requestLanguage } from '@shop/storefront/shared/i18n/request-language';
+import { pagesBase } from '@shop/storefront/shared/i18n/static-language';
+import { StaticLanguageLinks } from '@shop/storefront/shared/i18n/static-language-links';
 import '@fontsource-variable/roboto-flex/wght.css';
 import './globals.css';
-import '@conce/storefront/shared/ui/press-controls.css';
+import '@shop/storefront/shared/ui/press-controls.css';
 import { RouteFeedback } from './route-feedback';
 
 export const metadata: Metadata = pagesBase ? { robots: { index: false, follow: false } } : {};

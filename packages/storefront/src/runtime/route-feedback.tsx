@@ -5,8 +5,8 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { animate } from 'framer-motion/dom/mini';
 import { useTranslation } from 'react-i18next';
 
-import { connectPressFeedback } from '@conce/storefront/shared/ui/press-feedback';
-import { waitForPage } from '@conce/storefront/shared/ui/page-readiness';
+import { connectPressFeedback } from '@shop/storefront/shared/ui/press-feedback';
+import { waitForPage } from '@shop/storefront/shared/ui/page-readiness';
 
 function RouteCommit() {
   const path = usePathname();
@@ -121,9 +121,6 @@ export function RouteFeedback() {
         onCancel={(event) => event.preventDefault()}
       >
         <div className="load-imprint">
-          <span className="load-wordmark" aria-hidden="true">
-            CONCE<b>.</b>OUTLET
-          </span>
           <span className="load-track" aria-hidden="true">
             <i className="load-feed" />
           </span>

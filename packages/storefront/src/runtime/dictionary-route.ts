@@ -1,4 +1,4 @@
-import { isLanguage, languages, loadDictionary } from '@conce/storefront/shared/i18n/resources';
+import { isLanguage, languages, loadDictionary } from '@shop/storefront/shared/i18n/resources';
 
 export function dictionaryParams() {
   return languages.map((language) => ({ language }));

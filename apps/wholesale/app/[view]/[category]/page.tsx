@@ -1,5 +1,5 @@
-import { CategoryView, categoryViewParams } from '@conce/storefront/views/shop/category-view';
-import { designMetadata } from '@conce/storefront/shared/designs/metadata';
+import { CategoryView, categoryViewParams } from '@shop/storefront/views/shop/category-view';
+import { designMetadata } from '@shop/storefront/shared/designs/metadata';
 
 export const dynamicParams = false;
 

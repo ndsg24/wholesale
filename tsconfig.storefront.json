@@ -19,7 +19,7 @@
     ],
     "baseUrl": ".",
     "paths": {
-      "@conce/storefront/*": ["packages/storefront/src/*"]
+      "@shop/storefront/*": ["packages/storefront/src/*"]
     },
     "allowJs": true,
     "incremental": true

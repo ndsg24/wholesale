@@ -44,8 +44,8 @@ for (const file of sourceFiles) {
       continue;
     }
 
-    const relative = dependency.startsWith('@conce/storefront/')
-      ? dependency.slice('@conce/storefront/'.length)
+    const relative = dependency.startsWith('@shop/storefront/')
+      ? dependency.slice('@shop/storefront/'.length)
       : dependency.startsWith('.')
         ? path.relative(base, path.resolve(path.dirname(file), dependency))
         : null;

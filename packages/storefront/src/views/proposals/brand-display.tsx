@@ -4,9 +4,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { type DesignId } from '@conce/storefront/shared/designs/registry';
-import { useStoreLinks } from '@conce/storefront/shared/designs/scope';
-import { brandGroups } from '@conce/storefront/entities/catalog/brand-groups';
+import { type DesignId } from '@shop/storefront/shared/designs/registry';
+import { useStoreLinks } from '@shop/storefront/shared/designs/scope';
+import { brandGroups } from '@shop/storefront/entities/catalog/brand-groups';
 
 const brands = brandGroups.flat();
 const marks = [

@@ -1,1 +1,1 @@
-export { onRouterTransitionStart } from '@conce/storefront/runtime/instrumentation-client';
+export { onRouterTransitionStart } from '@shop/storefront/runtime/instrumentation-client';

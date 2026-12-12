@@ -2,14 +2,14 @@
 
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
-import { type DesignId } from '@conce/storefront/shared/designs/registry';
-import { useStoreLinks } from '@conce/storefront/shared/designs/scope';
-import { usePreferences } from '@conce/storefront/features/preferences';
+import { type DesignId } from '@shop/storefront/shared/designs/registry';
+import { useStoreLinks } from '@shop/storefront/shared/designs/scope';
+import { usePreferences } from '@shop/storefront/features/preferences';
 import {
   languageRoot,
   pagesBase,
   storefrontZone,
-} from '@conce/storefront/shared/i18n/static-language';
+} from '@shop/storefront/shared/i18n/static-language';
 import { HeaderTools } from './header-tools';
 
 export function ProposalHeader({
@@ -28,7 +28,7 @@ export function ProposalHeader({
     <header className="proposal-header">
       <div>
         <Link className="proposal-wordmark" href={links.home} aria-label={t('home')}>
-          CONCE<span>.</span>OUTLET
+          {t('home')}
         </Link>
         {design === 'ecommerce' && (
           <form
@@ -48,7 +48,7 @@ export function ProposalHeader({
         )}
         {design === 'in-store' && (
           <a className="header-location" href="#store">
-            Lincoyán 877
+            {copy('pickup')}
           </a>
         )}
         {design === 'wholesale' && <small className="header-business">B2B</small>}

@@ -5,9 +5,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useStoreLinks } from '@conce/storefront/shared/designs/scope';
-import { Button } from '@conce/storefront/shared/ui/atoms/button';
-import { InquiryDialog } from '@conce/storefront/shared/ui/templates/inquiry-dialog';
+import { useStoreLinks } from '@shop/storefront/shared/designs/scope';
+import { Button } from '@shop/storefront/shared/ui/atoms/button';
+import { InquiryDialog } from '@shop/storefront/shared/ui/templates/inquiry-dialog';
 import './collection-selection.css';
 
 const productLines = ['shirts', 'jeans', 'hoodies', 'sneakers'] as const;
@@ -47,7 +47,7 @@ export function CollectionSelection({ footwear, onConsult, onClose }: Props) {
       rail={
         <>
           <div className="rail-photo" />
-          <strong>CONCE.OUTLET</strong>
+          <strong>{translate('storeLabel')}</strong>
           <p>
             {t('minimum')}
             <br />

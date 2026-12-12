@@ -27,7 +27,7 @@ export async function publicMetadata(page: PublicPage): Promise<Metadata> {
       title,
       description,
       url,
-      siteName: 'Conce Outlet',
+      siteName: common.storeLabel,
       locale: openGraphLocales[language],
       images: image ? [{ url: image, alt: common.socialImageDescription }] : undefined,
     },
@@ -43,5 +43,8 @@ export async function publicMetadata(page: PublicPage): Promise<Metadata> {
 export async function checkoutMetadata(step: 'cart' | 'delivery' | 'payment'): Promise<Metadata> {
   const { common } = await loadDictionary(await requestLanguage());
 
-  return { title: common[step] + ' · Conce Outlet', robots: { index: false, follow: false } };
+  return {
+    title: common[step] + ' · ' + common.storeLabel,
+    robots: { index: false, follow: false },
+  };
 }

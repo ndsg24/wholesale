@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-import { Button } from '@conce/storefront/shared/ui/atoms/button';
+import { Button } from '@shop/storefront/shared/ui/atoms/button';
 
 export function Quantity({
   value,

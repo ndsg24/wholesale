@@ -14,6 +14,6 @@ if ! supports_project_node; then
 fi
 
 if ! supports_project_node; then
-  echo "Conce Outlet requires Node 22.18 or later. Configure the Git PATH to use the project version." >&2
+  echo "This storefront requires Node 22.18 or later. Configure the Git PATH to use the project version." >&2
   exit 1
 fi

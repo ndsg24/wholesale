@@ -7,8 +7,8 @@ import {
   CoverPhoto,
   CollectionIndex,
   type OpenAction,
-} from '@conce/storefront/shared/ui/molecules/proposal-cover';
-import { useStoreLinks } from '@conce/storefront/shared/designs/scope';
+} from '@shop/storefront/shared/ui/molecules/proposal-cover';
+import { useStoreLinks } from '@shop/storefront/shared/designs/scope';
 
 export function Hero({ onOpen }: { onOpen: OpenAction }) {
   const links = useStoreLinks();

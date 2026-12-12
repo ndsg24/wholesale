@@ -1,8 +1,8 @@
-import { designPath, type DesignId } from '@conce/storefront/shared/designs/registry';
-import { requestLanguage } from '@conce/storefront/shared/i18n/request-language';
-import { documentLanguages, loadDictionary } from '@conce/storefront/shared/i18n/resources';
-import { languageRoot } from '@conce/storefront/shared/i18n/static-language';
-import { siteOrigin } from '@conce/storefront/shared/seo/site';
+import { designPath, type DesignId } from '@shop/storefront/shared/designs/registry';
+import { requestLanguage } from '@shop/storefront/shared/i18n/request-language';
+import { documentLanguages, loadDictionary } from '@shop/storefront/shared/i18n/resources';
+import { languageRoot } from '@shop/storefront/shared/i18n/static-language';
+import { siteOrigin } from '@shop/storefront/shared/seo/site';
 
 export async function StoreStructuredData({
   design,
@@ -28,39 +28,12 @@ export async function StoreStructuredData({
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'ClothingStore',
+        '@type': 'WebSite',
         '@id': storeId,
-        name: 'Conce Outlet',
+        name: common.storeLabel,
         url: origin,
         image: origin && origin + '/design/campaign-1200.webp',
         description: common.pageDescription,
-        telephone: '+56999295569',
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: 'Lincoyán 877',
-          addressLocality: 'Concepción',
-          addressRegion: 'Biobío',
-          addressCountry: 'CL',
-        },
-        openingHoursSpecification: [
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-            opens: '10:00',
-            closes: '18:00',
-          },
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: 'Saturday',
-            opens: '10:00',
-            closes: '15:00',
-          },
-        ],
-        sameAs: [
-          'https://instagram.com/conce.outlet',
-          'https://tiktok.com/@conceoutlet',
-          'https://facebook.com/conceoutlet',
-        ],
       },
       ...(includeQuestions
         ? [

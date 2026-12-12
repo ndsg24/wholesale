@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import DocumentLayout, { metadata } from '@conce/storefront/runtime/layout';
-import { DesignScope } from '@conce/storefront/shared/designs/scope';
+import DocumentLayout, { metadata } from '@shop/storefront/runtime/layout';
+import { DesignScope } from '@shop/storefront/shared/designs/scope';
 import './design.css';
 
 export { metadata };

@@ -1,12 +1,12 @@
 {
-  "name": "@conce/storefront",
+  "name": "@shop/storefront",
   "version": "1.0.0",
   "private": true,
   "exports": {
     "./*": "./src/*"
   },
   "dependencies": {
-    "@conce/commerce": "*",
+    "@shop/commerce": "*",
     "@fontsource-variable/bodoni-moda": "^5.3.1",
     "@fontsource-variable/inter": "^5.3.1",
     "@fontsource-variable/roboto-flex": "^5.3.2",

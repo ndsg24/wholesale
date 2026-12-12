@@ -1,8 +1,8 @@
 import { productLabels, swatches } from './index';
-import type { MessageKey } from '@conce/storefront/shared/i18n/resources';
-import type { Product } from '@conce/commerce';
-import type { DesignId } from '@conce/storefront/shared/designs/registry';
-import type { PhotoName } from '@conce/storefront/shared/ui/atoms/design-photo';
+import type { MessageKey } from '@shop/storefront/shared/i18n/resources';
+import type { Product } from '@shop/commerce';
+import type { DesignId } from '@shop/storefront/shared/designs/registry';
+import type { PhotoName } from '@shop/storefront/shared/ui/atoms/design-photo';
 
 const shoe = 'NK-ZAP-01';
 const shirt = 'GAP-POL-02';

@@ -4,13 +4,13 @@ import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Cart, priceOrder } from '@conce/commerce';
+import { Cart, priceOrder } from '@shop/commerce';
 
 import { OrderLine } from './ui/organisms/order-line';
-import { Button } from '@conce/storefront/shared/ui/atoms/button';
-import { useCurrency } from '@conce/storefront/shared/i18n/use-currency';
-import { useSelection, useCheckoutOptions } from '@conce/storefront/features/checkout';
-import { useStoreLinks } from '@conce/storefront/shared/designs/scope';
+import { Button } from '@shop/storefront/shared/ui/atoms/button';
+import { useCurrency } from '@shop/storefront/shared/i18n/use-currency';
+import { useSelection, useCheckoutOptions } from '@shop/storefront/features/checkout';
+import { useStoreLinks } from '@shop/storefront/shared/designs/scope';
 import { StoreBar } from './ui/organisms/store-bar';
 
 type Step = 1 | 2 | 3;
@@ -123,7 +123,7 @@ export function Checkout({ step }: { step: Step }) {
                         <input type="radio" {...deliveryInput} value={m} />
                         <span>
                           <b>{i ? translate('homeDelivery') : translate('storePickup')}</b>
-                          <small>{i ? 'Concepción' : 'Lincoyán 877, Concepción'}</small>
+                          <small>{i ? translate('deliveryArea') : translate('pickupAnswer')}</small>
                         </span>
                         <strong>{i ? clp(3990) : translate('free')}</strong>
                       </label>
