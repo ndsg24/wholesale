@@ -21,6 +21,8 @@ const mediaTypes = {
   '.mp4': 'video/mp4',
 };
 
+const port = Number(process.env.PREVIEW_PORT || 4173);
+
 await stat(path.join(siteRoot, 'index.html'));
 
 createServer(async (request, response) => {
@@ -72,6 +74,6 @@ createServer(async (request, response) => {
 
     response.end();
   }
-}).listen(4173, '127.0.0.1', () =>
-  console.log('Preview: http://127.0.0.1:4173' + projectPath + '/'),
+}).listen(port, '127.0.0.1', () =>
+  console.log('Preview: http://127.0.0.1:' + port + projectPath + '/'),
 );

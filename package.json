@@ -1,5 +1,5 @@
 {
-  "name": "conce-outlet",
+  "name": "conceoutlet-wholesale",
   "version": "1.0.0",
   "private": true,
   "workspaces": [
@@ -13,13 +13,12 @@
   "scripts": {
     "dev": "node scripts/workspaces/dev.mjs",
     "build": "npm run build --workspaces --if-present",
-    "start": "npm run start -w @conce/maximalist",
+    "start": "npm run start -w @conce/wholesale",
     "typecheck": "node scripts/workspaces/typecheck.mjs",
     "test": "node --test packages/commerce/test/*.test.mjs",
     "lint": "eslint . --max-warnings=0",
-    "test:e2e": "playwright test",
+    "test:e2e": "npm run test:pages",
     "arch": "node scripts/check-boundaries.mjs && node scripts/check-apps.mjs",
-    "capture": "node scripts/capture.mjs",
     "prepare": "husky",
     "lint:fix": "npm run lint -- --fix",
     "format": "prettier --write .",

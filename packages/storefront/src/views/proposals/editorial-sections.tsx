@@ -3,14 +3,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
-import { GalleryLink } from './gallery-link';
 import { type DesignId, type SectionKind } from '@conce/storefront/shared/designs/registry';
 import { useStoreLinks } from '@conce/storefront/shared/designs/scope';
 import { reelIds } from '@conce/storefront/widgets/editorial/reel-ids';
 import { BrandDisplay } from './brand-display';
 import { RetailLines } from './retail-lines';
 import { Photo } from '@conce/storefront/shared/ui/atoms/design-photo';
-import { StoreMap, directionsUrl } from './store-map';
+import { StoreMap, directionsUrl } from '@conce/storefront/shared/ui/molecules/store-map';
 
 const reels = [
   '/design/reel-dwrr-pwk-awvo-9a4d523151b73efb-480.webp',
@@ -223,7 +222,6 @@ export function EditorialSection({ section, design, onOpen }: Props & { section:
 
 export function ProposalFooter({ onOpen }: Pick<Props, 'onOpen'>) {
   const { t } = useTranslation('artwork');
-  const { t: dir } = useTranslation('directions');
 
   return (
     <footer className="proposal-footer">
@@ -242,7 +240,6 @@ export function ProposalFooter({ onOpen }: Pick<Props, 'onOpen'>) {
           </a>
         ))}
         <button onClick={() => onOpen('privacy')}>{t('footerPrivacy')}</button>
-        <GalleryLink>{dir('gallery')}</GalleryLink>
       </div>
     </footer>
   );

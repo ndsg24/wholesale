@@ -11,7 +11,7 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  check:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -24,54 +24,13 @@ jobs:
       - run: npm ci
       - run: npm run lint:commits
       - run: npm run check
-  build:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        app: [maximalist, brutalist, ecommerce, minimalist, modern, lookbook, wholesale, in-store]
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npm run build:pages -- --app ${{ matrix.app }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: storefront-${{ matrix.app }}
-          path: .pages-build/exports/${{ matrix.app }}
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 1
-  verify:
-    needs: [check, build]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: storefront-*
-          path: .pages-build/downloads
-      - name: Assemble eight independent exports
-        run: |
-          mkdir -p .pages-build/exports
-          for artifact in .pages-build/downloads/storefront-*; do
-            name=${artifact##*/storefront-}
-            mv "$artifact" ".pages-build/exports/$name"
-          done
-          npm run build:pages -- --assemble
+      - run: npm run build:pages
       - run: npx --no-install playwright install --with-deps chromium --only-shell
       - run: npm run test:pages
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
-          path: .pages-build/host/conceoutlet
+          path: .pages-build/host/${{ github.event.repository.name }}
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: verify

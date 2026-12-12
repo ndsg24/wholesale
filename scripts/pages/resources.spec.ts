@@ -2,8 +2,10 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
 
-const prefix = '/conceoutlet/';
-const site = path.resolve('.pages-build/host/conceoutlet');
+import { projectPath } from './path.ts';
+
+const prefix = projectPath + '/';
+const site = path.resolve('.pages-build/host', projectPath.slice(1));
 
 test('serves all exported pages, linked files, responsive image candidates and CSS assets', async ({
   page,
@@ -17,7 +19,9 @@ test('serves all exported pages, linked files, responsive image candidates and C
     const url = new URL(reference, parent);
 
     if (url.origin === baseURL) {
-      expect(url.pathname, 'Reference in ' + parent.pathname).toMatch(/^\/conceoutlet\//);
+      expect(url.pathname, 'Reference in ' + parent.pathname).toEqual(
+        expect.stringContaining(prefix),
+      );
       urls.add(url.pathname);
     }
   }

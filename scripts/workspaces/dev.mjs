@@ -42,7 +42,7 @@ for (const app of apps) {
       next,
       'dev',
       '--hostname',
-      app === 'maximalist' ? values.hostname : '127.0.0.1',
+      values.hostname,
       '--port',
       String(port),
       ...(values.webpack ? ['--webpack'] : []),

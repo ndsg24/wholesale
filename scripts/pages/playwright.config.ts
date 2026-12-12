@@ -1,10 +1,12 @@
 import { defineConfig } from '@playwright/test';
 
-const origin = 'http://127.0.0.1:4173';
+import { projectPath } from './path.ts';
+
+const origin = 'http://127.0.0.1:' + (process.env.PREVIEW_PORT || '4173');
 
 export default defineConfig({
   testDir: '.',
-  testMatch: ['site.spec.ts', 'proposals.spec.ts'],
+  testMatch: ['proposals.spec.ts'],
   workers: 2,
   fullyParallel: true,
   use: {
@@ -15,7 +17,7 @@ export default defineConfig({
   webServer: {
     command: 'npm run preview:pages',
     cwd: '../..',
-    url: origin + '/conceoutlet/',
+    url: origin + projectPath + '/',
     reuseExistingServer: !process.env.CI,
   },
   projects: [

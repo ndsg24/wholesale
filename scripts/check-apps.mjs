@@ -31,10 +31,7 @@ for (const owner of owners) {
               owner !== path.join(root, 'apps', name)),
         );
 
-        if (
-          other ||
-          (specifier.startsWith('@maximalist/') && owner !== path.join(root, 'apps/maximalist'))
-        ) {
+        if (other) {
           throw new Error(
             path.relative(root, filename) + ' imports another application: ' + specifier,
           );
@@ -44,4 +41,4 @@ for (const owner of owners) {
   }
 }
 
-console.log('All eight applications and the shared storefront respect workspace boundaries.');
+console.log('Applications and shared packages respect workspace boundaries.');

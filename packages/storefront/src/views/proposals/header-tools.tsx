@@ -11,7 +11,6 @@ import { useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelection } from '@conce/storefront/features/checkout';
 import { usePreferences } from '@conce/storefront/features/preferences';
-import { GalleryLink } from './gallery-link';
 import { useStoreLinks } from '@conce/storefront/shared/designs/scope';
 import { languages } from '@conce/storefront/shared/i18n/resources';
 import names from '@conce/storefront/shared/locales/language-names.json';
@@ -114,7 +113,6 @@ export function HeaderTools() {
           <a href="#story">{t('story')}</a>
           <a href="#community">{t('community')}</a>
           <a href="#store">{t('visitStore')}</a>
-          <GalleryLink>{copy('gallery')}</GalleryLink>
         </nav>
       </details>
     </div>

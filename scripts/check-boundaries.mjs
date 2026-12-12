@@ -18,18 +18,19 @@ function listTypeScriptFiles(directory) {
 }
 
 const errors = [];
+const appSources = readdirSync(path.join(root, 'apps')).map((app) =>
+  path.join(root, 'apps', app, 'src'),
+);
 
 const sourceFiles = [
   ...listTypeScriptFiles(src),
-  ...listTypeScriptFiles(path.join(root, 'apps/maximalist/src')),
+  ...appSources.flatMap(listTypeScriptFiles),
   ...listTypeScriptFiles(path.join(root, 'packages/commerce/src')),
 ];
 
 for (const file of sourceFiles) {
   const isCommerceCore = file.includes('/packages/commerce/');
-  const base = file.includes('/apps/maximalist/src/')
-    ? path.join(root, 'apps/maximalist/src')
-    : src;
+  const base = appSources.find((directory) => file.startsWith(directory + path.sep)) ?? src;
   const [layer, slice] = path.relative(base, file).split(path.sep);
 
   const imports = readFileSync(file, 'utf8').matchAll(/\bfrom\s+['"]([^'"]+)['"]/g);

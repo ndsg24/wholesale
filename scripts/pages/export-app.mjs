@@ -53,42 +53,9 @@ async function prepare(app, project) {
   const config = JSON.parse(await readFile(path.join(root, 'tsconfig.storefront.json'), 'utf8'));
   config.compilerOptions.paths = {
     '@conce/storefront/*': ['storefront/*'],
-    '@maximalist/*': ['src/*'],
   };
   await write(project, 'tsconfig.json', JSON.stringify(config));
   await cp(new URL('./next.config.mjs', import.meta.url), path.join(project, 'next.config.mjs'));
-
-  if (app === 'maximalist') {
-    for (const [key, url] of Object.entries(links.routes)) {
-      await rm(path.join(project, 'app', key), { recursive: true, force: true });
-
-      if (key !== 'catalog') {
-        await cp(path.join(workspace, 'app', key), path.join(project, 'app' + url), {
-          recursive: true,
-        });
-      }
-    }
-
-    for (const category of ['', 'clothing', 'footwear']) {
-      const folder = 'app' + links.routes.catalog + (category ? '/' + category : '');
-      await write(
-        project,
-        folder + '/page.tsx',
-        [
-          "import '@conce/storefront/runtime/shop.css';",
-          "import { CatalogPage } from '@conce/storefront/views/shop/catalog-page';",
-          "import { publicMetadata } from '@conce/storefront/shared/seo/page-metadata';",
-          "export const generateMetadata = () => publicMetadata('catalog');",
-          'export default function Page(){return <CatalogPage category=' +
-            JSON.stringify(category) +
-            '/>;}',
-        ].join('\n'),
-      );
-    }
-
-    // Button studies are a local design tool.
-    await rm(path.join(project, 'app/design'), { recursive: true, force: true });
-  }
 
   await write(
     project,

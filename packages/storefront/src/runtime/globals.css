@@ -17,7 +17,7 @@
 }
 
 :root {
-  --outlet-red: #c80012;
+  --outlet-red: var(--brand-accent, #c80012);
   --accent-text: var(--outlet-red);
   --brand-font: 'Roboto Flex Variable', sans-serif;
   --display-width: 40%;
@@ -86,8 +86,8 @@ button:disabled {
 }
 
 [data-theme] {
-  --co-base: #fff;
-  --co-ink: #0e0e0e;
+  --co-base: var(--paper-light, #fff);
+  --co-ink: var(--ink-light, #0e0e0e);
   --co-line: #dadada;
   --co-muted: #525252;
   --co-soft: #f5f5f5;
@@ -99,8 +99,8 @@ button:disabled {
 
 [data-theme='dark'] {
   --accent-text: #fff;
-  --co-base: #111113;
-  --co-ink: #fafafa;
+  --co-base: var(--paper-dark, #111113);
+  --co-ink: var(--ink-dark, #fafafa);
   --co-line: #414145;
   --co-muted: #bcbcc1;
   --co-soft: #222225;

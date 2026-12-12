@@ -8,10 +8,7 @@ export default defineConfig([
   ...nextTypeScript,
   { settings: { next: { rootDir: 'apps/*/' } } },
   {
-    files: [
-      'apps/maximalist/src/widgets/editorial/art/**/*.tsx',
-      'packages/storefront/src/views/shop/**/*.tsx',
-    ],
+    files: ['packages/storefront/src/views/shop/**/*.tsx'],
     rules: { '@next/next/no-img-element': 'off' },
   },
   prettier,

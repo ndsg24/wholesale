@@ -8,10 +8,12 @@ import es from '../../packages/storefront/src/shared/locales/es.json';
 import en from '../../packages/storefront/src/shared/locales/en.json';
 import pt from '../../packages/storefront/src/shared/locales/pt.json';
 
+import { projectPath } from './path.ts';
+
 const locales = [
-  { prefix: '/conceoutlet', lang: 'es-CL', copy: es },
-  { prefix: '/conceoutlet/en', lang: 'en', copy: en },
-  { prefix: '/conceoutlet/pt', lang: 'pt-BR', copy: pt },
+  { prefix: projectPath, lang: 'es-CL', copy: es },
+  { prefix: projectPath + '/en', lang: 'en', copy: en },
+  { prefix: projectPath + '/pt', lang: 'pt-BR', copy: pt },
 ];
 test.describe('proposal routes without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
@@ -20,9 +22,9 @@ test.describe('proposal routes without JavaScript', () => {
     for (const design of designIds) {
       test(locale.lang + ' renders ' + design + ' and its own catalog', async ({ page }) => {
         const urls = storefrontLinks(design);
-        const response = await page.goto(locale.prefix + urls.home + '/');
+        const response = await page.goto(locale.prefix + '/');
         expect(response?.ok()).toBeTruthy();
-        const runtime = locale.prefix + urls.home + '/_next/';
+        const runtime = locale.prefix + '/_next/';
         const scripts = await page
           .locator('script[src]')
           .evaluateAll((nodes) =>
@@ -32,7 +34,7 @@ test.describe('proposal routes without JavaScript', () => {
         expect(scripts.every((file) => file.startsWith(runtime))).toBe(true);
         await expect(
           page.locator('.proposal-footer a[href="' + locale.prefix + '/designs/"]'),
-        ).toHaveCount(1);
+        ).toHaveCount(0);
         await expect(page.locator('html')).toHaveAttribute('lang', locale.lang);
         await expect(page.locator('h1')).toContainText(locale.copy.directions[design].first);
         expect(
@@ -58,7 +60,7 @@ test.describe('proposal routes without JavaScript', () => {
 
 for (const id of designIds) {
   test(id + ' keeps shopping and inquiry actions inside the design', async ({ page }) => {
-    const base = '/conceoutlet' + designPath(id);
+    const base = projectPath + designPath(id);
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(base + '/');
@@ -69,7 +71,7 @@ for (const id of designIds) {
     await expect(page.locator('dialog[open] form')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.locator('dialog[open]')).toHaveCount(0);
-    await page.goto('/conceoutlet' + storefrontLinks(id).catalog + '/');
+    await page.goto(projectPath + storefrontLinks(id).catalog + '/');
     await page
       .locator('.product')
       .first()
@@ -89,15 +91,13 @@ for (const id of designIds) {
   });
 }
 
-test('changes language on a proposal and searches the localized merchandise', async ({ page }) => {
-  await page.goto('/conceoutlet/designs/ecommerce/');
+test('switches to Portuguese and opens the localized footwear catalog', async ({ page }) => {
+  await page.goto(projectPath + '/');
   await page.locator('.proposal-language summary').click();
   await page.locator('.language-options a[lang="pt"]').click();
-  await expect(page).toHaveURL((url) => url.pathname === '/conceoutlet/pt/designs/ecommerce/');
-  await page.goto('/conceoutlet/pt/designs/ecommerce/catalogo/?q=Levi');
-  await expect(page.locator('article.product')).toHaveCount(1);
-  await expect(page.locator('article.product')).toContainText('Levi');
-  await page.locator('.catalog-query').fill(pt.common.black);
+  await expect(page).toHaveURL((url) => url.pathname === projectPath + '/pt/');
+  await page.goto(projectPath + '/pt/catalogo/footwear/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
   await expect(page.locator('article.product')).toHaveCount(1);
   await expect(page.locator('article.product')).toContainText(pt.common.sneakers);
 });

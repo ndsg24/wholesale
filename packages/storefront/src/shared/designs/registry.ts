@@ -1,16 +1,9 @@
 import paths from '../locales/public-links.json';
 
-export const designIds = [
-  'brutalist',
-  'ecommerce',
-  'minimalist',
-  'modern',
-  'lookbook',
-  'wholesale',
-  'in-store',
-] as const;
+export type DesignId =
+  'brutalist' | 'ecommerce' | 'minimalist' | 'modern' | 'lookbook' | 'wholesale' | 'in-store';
 
-export type DesignId = (typeof designIds)[number];
+export const designIds = ['wholesale'] as const satisfies readonly DesignId[];
 
 export type SectionKind =
   | 'terms'
@@ -28,7 +21,7 @@ export type SectionKind =
 export const designIndexPath = '/designs';
 
 export function designPath(id: DesignId) {
-  return designIndexPath + '/' + id;
+  return id === designIds[0] ? '' : designIndexPath + '/' + id;
 }
 
 export function isDesign(value: string): value is DesignId {

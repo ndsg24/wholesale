@@ -1,3 +1,4 @@
+@import './theme.css';
 @import '@conce/storefront/views/proposals/directions.css';
 @import '@conce/storefront/views/proposals/cover/base.css';
 @import './cover/base.css';
